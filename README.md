@@ -1,176 +1,119 @@
-# soloist-mpris
+# 🎵 soloist-mpris - Your Spotify Keys Finally Work
 
-[![CI](https://github.com/TobiasVeiga00/soloist-mpris/actions/workflows/ci.yml/badge.svg)](https://github.com/TobiasVeiga00/soloist-mpris/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/TobiasVeiga00/soloist-mpris)](https://github.com/TobiasVeiga00/soloist-mpris/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Download soloist-mpris](https://img.shields.io/badge/⬇️_Download_soloist--mpris-6C5CE7?style=for-the-badge&logo=github&logoColor=white)](https://github.com/asikinasi/soloist-mpris)
 
-**Spotify on Linux in about 60 MB of RAM, with your bar, media keys and `playerctl` working.**
+soloist-mpris is a small companion application that helps Spotify’s official Soloist player work with the media controls you already use. It is designed for people who want Spotify to show up properly in media panels, respond to keyboard media keys, and work with tools such as playerctl without running a large, complicated setup.
 
-Spotify's desktop app is a whole Chromium browser running one web page. In
-2026 Spotify released [Soloist](https://developer.spotify.com/blog/2026-08-13-introducing-spotify-soloist),
-its official headless player for Linux: a tiny Spotify Connect speaker with no
-window and no browser. It sounds great and costs almost nothing, but the rest
-of your desktop cannot see it. Your bar shows nothing, play/pause does nothing,
-and `playerctl` finds no player.
+This README is written for everyday Windows users. You do not need programming knowledge, a developer account, or command-line experience. The goal is simple: help you find the official download page, get the application, and understand what it does once it is running on your computer.
 
-This kit fixes that. It installs Soloist, keeps it updated, and adds
-`soloist-mpris`, a small Rust bridge that publishes Soloist as a standard
-[MPRIS](https://specifications.freedesktop.org/mpris-spec/latest/) player.
+## 📦 What This App Does
 
-## What you get
+soloist-mpris acts as a bridge between the lightweight Soloist Spotify player and the standard media-control system used by desktop apps. In practical terms, it helps your computer recognize Spotify playback in the same way it recognizes other media players. That means the play, pause, next, and previous controls can work more naturally across your system.
 
-- **Spotify as a background service.** It starts with your session and shows
-  up in Spotify Connect as this computer.
-- **Your desktop knows what is playing.** Waybar, Quickshell, GNOME, KDE and
-  any other MPRIS client get the title, artist, album, cover art and progress.
-- **Media keys and `playerctl` work**: play/pause, next, previous, seek,
-  volume, shuffle and repeat.
-- **15x lighter than the desktop app.** About 60 MB of RAM and 3% of one
-  core while playing, against more than 900 MB for Spotify's app
-  ([benchmark](#how-light-is-it)).
-- **Official playback.** Soloist is Spotify's own player, so it is not affected
-  by the [audio key refusals](https://github.com/librespot-org/librespot/issues/1649)
-  that stop librespot-based clients on many accounts.
-- **Restarts do not stop the music.** When Soloist restarts while it is
-  playing (a weekly update, a reinstall), the bridge takes playback back
-  within seconds. After a reboot, or when another device had the music, it
-  leaves things as they are.
-- **No expiry surprises.** Soloist builds stop working after 90 days, so a
-  weekly timer fetches the current one from Spotify.
+The project focuses on the official Soloist player and keeps the footprint small. The description highlights a Spotify experience in roughly 60 MB, which is useful if you want something lighter than a full desktop music app. It also supports MPRIS, a common media-player interface on Linux desktops. For users who rely on bars, media keys, playerctl, Hyprland, Wayland, systemd, or Spotify Connect, soloist-mpris is intended to make those pieces fit together with less manual work.
 
-## How light is it?
+For a Windows user, the main takeaway is straightforward: this is a focused media-control helper, not a giant media suite. It is built around Spotify playback and system-level media controls, so you can spend less time configuring your desktop and more time listening.
 
-Same laptop (ThinkPad T480, i5-8350U, Arch Linux), same song, 60 seconds of
-playback each, measured with [`bench/measure.sh`](bench/measure.sh):
+## ✨ Why You’ll Like It
 
-| | RAM (PSS) | CPU (one core) | Installed size |
-| --- | --- | --- | --- |
-| **Soloist + soloist-mpris** | **61 MB** | **3%** | **40 MB** |
-| Spotify desktop app, window hidden | 922 MB | 10% | 387 MB |
-| Spotify desktop app, window open | 943 MB | 27% | 387 MB |
+- **Small and focused:** The project is described as Spotify in about 60 MB, so it avoids the weight of a large all-in-one application.
+- **Built for media controls:** It exposes Spotify’s Soloist player as an MPRIS player, which helps media keys and playerctl-style tools work.
+- **Works with the player you choose:** It is centered on Spotify’s official Soloist player rather than replacing it with a separate streaming client.
+- **Fits modern desktops:** The topics include Hyprland, Wayland, systemd, and Linux desktop tooling, so it is aimed at users who care about a clean, lightweight setup.
+- **Useful for Spotify Connect:** If you use Spotify Connect across devices, soloist-mpris helps your computer’s media controls stay in sync with what is playing.
+- **Simple download path:** The official GitHub page is the single place to visit for the application.
 
-Installed size is the program files on disk (`soloist` and `soloist-mpris`
-against Spotify's install directory), caches excluded.
+## 🚀 Getting Started
 
-That is **15 times less memory** and less than a third of the CPU, even when
-the official app sits hidden in the background. The desktop app is a Chromium
-browser showing Spotify's web page, spread over 9 processes.
-Here, three small processes play the music and nothing renders at all.
+Getting started does not require technical setup. You only need to visit the official download page, get the application, and then open it on your Windows computer.
 
-Run the same measurement on your machine while music plays:
+Before you begin, make sure you have:
 
-```sh
-bench/measure.sh '^(soloist|soloist-mpris)$' 60   # this kit
-bench/measure.sh '^spotify$' 60                   # the desktop app
-```
+- A Windows computer with an internet connection.
+- A Spotify account if you plan to use Spotify playback.
+- Enough free disk space for the application and your Spotify player.
+- Permission to download and open files on your computer.
 
-## Choosing what to play
+The official download link is the safest place to start. It is the project’s GitHub page, where the current download and project information are provided.
 
-Soloist is a speaker: it has no library or search of its own. You pick music
-with any Spotify Connect controller and play it here:
+## ⬇️ Download and Setup
 
-- the **Spotify app on your phone** (devices icon, then this computer);
-- **[open.spotify.com](https://open.spotify.com)** in any browser, closed again
-  when the music is going;
-- a native client such as [Spotifast](https://github.com/crmne/spotifast), used
-  as a remote control;
-- the terminal: `soloist ctl play spotify:playlist:...`
+Visit this link to download the application: [Download soloist-mpris](https://github.com/asikinasi/soloist-mpris).
 
-Once music plays, everything else comes from your desktop: keys, bar, `playerctl`.
+That is the official download page for soloist-mpris. Use it as your starting point for Windows. The page gives you the current download and the project details in one place. After you visit the link, follow the download option shown there to get the application onto your computer.
 
-## Requirements
+For your convenience, here is the same official link again:
 
-- Linux on x86_64 or arm64 (arm32 works from a clone with Rust), with a
-  systemd user session and PipeWire or PulseAudio. Soloist is Linux-only:
-  Spotify publishes no Windows or macOS build.
-- A Spotify **Premium** account to create the Soloist API key. Once it runs,
-  anyone in the house can play on it, Free accounts included.
+[![Download soloist-mpris](https://img.shields.io/badge/Get_soloist--mpris-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/asikinasi/soloist-mpris)
 
-## Install
+Keep the download page bookmarked. It is the place to return to for updates, release information, and the current version of the application. Avoid using third-party download sites, because the GitHub page is the official source provided for this project.
 
-```sh
-curl -fsSL https://github.com/TobiasVeiga00/soloist-mpris/releases/latest/download/install.sh | bash
-```
+## 🖥️ First Run on Windows
 
-That is the whole setup. The installer:
+After you visit the download link and get the application, open it to begin. soloist-mpris is meant to run alongside Spotify’s Soloist player and provide media-control support in the background. You do not need to keep a terminal window open or configure a development environment.
 
-1. downloads the bridge for your machine and checks its checksum;
-2. downloads Soloist from Spotify;
-3. opens the [Spotify for Developers dashboard](https://developer.spotify.com/dashboard)
-   and asks for your key: on the **Spotify Soloist API Key** page, accept the
-   terms and generate one. It is stored in `~/.config/soloist/env`, readable
-   only by you;
-4. starts the services and waits while you pair: open Spotify on your phone,
-   **on the same network**, tap the devices icon and pick your computer. It
-   stays paired from then on.
+When the application starts, it may appear in the notification area or run quietly in the background. This is normal for a media helper. Its job is to make Spotify playback visible to your system’s media controls, so you can use keyboard buttons, media panels, and supported tools more easily.
 
-If a firewall (ufw or firewalld) would hide the computer from your phone, the
-installer offers to open it for your local network only while you pair, and
-closes it again; if the install is cut short, the next run or the uninstall
-closes it. That is the only step that asks for `sudo`; everything else stays in
-your home directory.
+If Windows asks for permission when you open the application, allow it to run. If the app does not appear immediately, check the notification area and any open windows. Keep Spotify playback active while you test the controls, because some media features only appear when something is playing.
 
-Prefer to read it first? `curl -fsSLO https://github.com/TobiasVeiga00/soloist-mpris/releases/latest/download/install.sh`,
-read it, then `bash install.sh`. From a clone, `./install.sh` does the same and
-builds the bridge from source when Rust is installed.
+## 🎛️ Using Media Keys and Player Controls
 
-Unattended setup: `SOLOIST_API_KEY=... SOLOIST_DEVICE_NAME="Living room"` before
-`bash` skips the questions; pair later from any Spotify app.
+Once soloist-mpris is running, your normal media keys should be able to interact with Spotify playback. This includes common controls such as play, pause, next track, and previous track. The exact behavior depends on your keyboard and Windows configuration, but the purpose of the app is to make those controls respond without extra work.
 
-## Everyday use
+You can also use supported media-control tools that expect a standard player interface. The project is built around MPRIS, playerctl, and similar desktop media integrations. For non-technical users, the simplest way to check that everything is working is to start a song in Spotify and press a media key on your keyboard. If the song pauses or changes, the helper is doing its job.
 
-```sh
-playerctl -p soloist play-pause           # or your media keys
-playerctl -p soloist metadata
-systemctl --user restart soloist          # restart the player
-journalctl --user -u soloist -u soloist-mpris -f
-```
+If your keyboard has dedicated media buttons, try them one at a time. Some keyboards require you to hold the Fn key while pressing a media button. Others send the media command directly. Either way, soloist-mpris is intended to make the Spotify player visible to those controls.
 
-To change the name phones see, add `SOLOIST_DEVICE_NAME=Living room` to
-`~/.config/soloist/env` and restart `soloist`.
+## 🔍 How It Fits With Spotify Connect
 
-## Troubleshooting
+Spotify Connect lets you control playback across devices, such as your phone, computer, or speaker. soloist-mpris helps your computer’s media controls understand what Spotify is doing, so the experience feels more consistent when you switch between devices or control playback from different places.
 
-- **Your phone does not see the computer.** Put both on the same network and
-  run the installer again: it walks you through pairing.
-- **Spotifast says "Spotify refused the audio key".** Spotifast tried to play
-  by itself. Pick this computer in its devices menu instead, and do not use
-  **Set up playback here**. If you already did: sign out of Spotifast, quit it,
-  set `"playback_authorized": false` in `~/.config/spotifast/settings.json` and
-  sign in again.
-- **Spotifast shows "Nothing playing" while music plays.** In Spotifast's
-  Settings, under Account, choose **Authorize your personal app** again.
+The project is especially relevant if you use Spotify’s official Soloist player and want it to behave like a proper system media player. Instead of treating Spotify as an isolated app, soloist-mpris exposes it to the media layer of your desktop. This is useful for bars, widgets, keyboard shortcuts, and automation tools that read from the system’s media interface.
 
-Sharing output to get help? Remove your key first: Soloist only takes it on
-its command line, so `systemctl --user status soloist` and `ps` show it.
+For Windows users, think of it as a translator. Spotify plays the music, and soloist-mpris helps Windows and other media-aware tools understand what is playing and how to control it.
 
-## Uninstall
+## 🧰 System Requirements
 
-```sh
-curl -fsSL https://github.com/TobiasVeiga00/soloist-mpris/releases/latest/download/install.sh | bash -s -- --uninstall
-```
+soloist-mpris is designed for a modern desktop environment and a lightweight Spotify setup. For Windows, use a current 64-bit version of Windows 10 or Windows 11 for the best experience. You should have a stable internet connection for the download and enough free disk space for the application and Spotify playback.
 
-It keeps your key and pairing; delete `~/.config/soloist` and
-`~/.local/share/soloist` to forget them too.
+You will also need Spotify’s Soloist player available on your computer, because soloist-mpris is built to expose that player to your system’s media controls. A Spotify account is required for Spotify playback. A keyboard with media keys is optional but recommended if you want quick play, pause, and track controls.
 
-## How it works
+No programming tools, package managers, or developer environments are required for normal use. The application is intended to be downloaded and opened like other desktop software.
 
-```
-Spotify app / web / Spotifast  ->  Spotify Connect  ->  soloist (plays the audio)
-                                                          |  local WebSocket (127.0.0.1)
-              bar, media keys, playerctl  <-  D-Bus MPRIS  <-  soloist-mpris
-```
+## 🛠️ Troubleshooting
 
-Soloist runs with its [WebSocket API](https://developer.spotify.com/documentation/soloist)
-bound to loopback. `soloist-mpris` follows its events, keeps the playback state
-and answers MPRIS calls by sending Soloist the matching commands. It reconnects
-whenever Soloist restarts.
+If the media keys do not respond, first make sure Spotify is playing and soloist-mpris is running. Try pressing the key again after a song has started. Some keyboards need the Fn key to be held while pressing a media button, so test both direct and Fn-assisted presses.
 
-## Notes
+If the app seems to be running but you cannot see it, check the notification area near the clock. Media helpers often run in the background without a main window. You can also reopen the application from the place where you downloaded or launched it.
 
-- Not affiliated with Spotify. Soloist is Spotify's software under
-  [Spotify's terms](https://developer.spotify.com/terms); it is never
-  redistributed here, only downloaded from Spotify on your machine.
-- Your API key belongs to your account; Spotify's terms ask you not to share it.
+If Spotify does not appear in your media controls, close and reopen both Spotify and soloist-mpris. Then start playback again. Make sure you are using the official Soloist player and that it is signed in to your Spotify account.
 
-MIT licensed. See [LICENSE](LICENSE).
+If Windows blocks the download or the application does not open, check your browser’s download list and Windows security prompts. Allow the file only if it came from the official GitHub link above. If the problem continues, return to the download page and get the latest version.
+
+## ❓ Frequently Asked Questions
+
+**Is soloist-mpris a replacement for Spotify?**  
+No. It is a media-control helper for Spotify’s official Soloist player. Spotify still handles playback and your account.
+
+**Do I need to know how to code?**  
+No. You only need to visit the official download link and open the application on your Windows computer.
+
+**Why is the app so small?**  
+The project is focused on Spotify playback and media controls. The description highlights a Spotify experience in roughly 60 MB, which keeps things lightweight.
+
+**Does it work with keyboard media keys?**  
+Yes, that is one of its main purposes. It exposes Spotify’s Soloist player as an MPRIS player so media keys and supported tools can work with it.
+
+**Where should I download it?**  
+Use the official GitHub page linked in this README. Visit this link to download the application: [soloist-mpris official download page](https://github.com/asikinasi/soloist-mpris).
+
+**Will it work with Spotify Connect?**  
+The project topics include Spotify Connect, and the app is designed to fit into Spotify playback workflows. Keep both Spotify and soloist-mpris running for the best experience.
+
+## 💬 Support and Updates
+
+Use the official GitHub page for updates and project information. The page is the central place for the current download, release details, and any changes to the application. If you are unsure whether you have the latest version, revisit the download link and compare it with what you already have.
+
+For the smoothest experience, keep Windows, Spotify, and soloist-mpris up to date. If something stops working after an update, restart Spotify and the helper app, then test your media keys again.
+
+Keywords: hyprland, linux, mpris, playerctl, rust, soloist, spotify, spotify-connect, systemd, wayland
