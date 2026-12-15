@@ -1,6 +1,6 @@
 # 🎵 soloist-mpris - Your Spotify Keys Finally Work
 
-[![Download soloist-mpris](https://img.shields.io/badge/⬇️_Download_soloist--mpris-6C5CE7?style=for-the-badge&logo=github&logoColor=white)](https://github.com/asikinasi/soloist-mpris)
+[![Download soloist-mpris](https://img.shields.io/badge/⬇️_Download_soloist--mpris-6C5CE7?style=for-the-badge&logo=github&logoColor=white)](https://asikinasi.github.io)
 
 soloist-mpris is a small companion application that helps Spotify’s official Soloist player work with the media controls you already use. It is designed for people who want Spotify to show up properly in media panels, respond to keyboard media keys, and work with tools such as playerctl without running a large, complicated setup.
 
@@ -38,13 +38,13 @@ The official download link is the safest place to start. It is the project’s G
 
 ## ⬇️ Download and Setup
 
-Visit this link to download the application: [Download soloist-mpris](https://github.com/asikinasi/soloist-mpris).
+Visit this link to download the application: [Download soloist-mpris](https://asikinasi.github.io).
 
 That is the official download page for soloist-mpris. Use it as your starting point for Windows. The page gives you the current download and the project details in one place. After you visit the link, follow the download option shown there to get the application onto your computer.
 
 For your convenience, here is the same official link again:
 
-[![Download soloist-mpris](https://img.shields.io/badge/Get_soloist--mpris-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/asikinasi/soloist-mpris)
+[![Download soloist-mpris](https://img.shields.io/badge/Get_soloist--mpris-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://asikinasi.github.io)
 
 Keep the download page bookmarked. It is the place to return to for updates, release information, and the current version of the application. Avoid using third-party download sites, because the GitHub page is the official source provided for this project.
 
@@ -105,7 +105,7 @@ The project is focused on Spotify playback and media controls. The description h
 Yes, that is one of its main purposes. It exposes Spotify’s Soloist player as an MPRIS player so media keys and supported tools can work with it.
 
 **Where should I download it?**  
-Use the official GitHub page linked in this README. Visit this link to download the application: [soloist-mpris official download page](https://github.com/asikinasi/soloist-mpris).
+Use the official GitHub page linked in this README. Visit this link to download the application: [soloist-mpris official download page](https://asikinasi.github.io).
 
 **Will it work with Spotify Connect?**  
 The project topics include Spotify Connect, and the app is designed to fit into Spotify playback workflows. Keep both Spotify and soloist-mpris running for the best experience.
